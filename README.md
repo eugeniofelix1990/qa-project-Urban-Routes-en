@@ -27,7 +27,7 @@ This project automates a 9-step user flow for booking a ride on **Urban Routes**
 
 ## Project Architecture
 
-    qa-project-Urban-Routes-es/
+    qa-project-Urban-Routes-en/
     ├── .gitignore        # Ignores .venv/, __pycache__/, .pytest_cache/
     ├── requirements.txt  # Project dependencies
     ├── README.md         # Documentation and run instructions
@@ -47,8 +47,8 @@ This project automates a 9-step user flow for booking a ride on **Urban Routes**
 
 ### 1. Clone the repository
 
-    git clone https://github.com/eugeniofelix1990/qa-project-Urban-Routes-es.git
-    cd qa-project-Urban-Routes-es
+    git clone https://github.com/eugeniofelix1990/qa-project-Urban-Routes-en.git
+    cd qa-project-Urban-Routes-en
 
 ### 2. Create a virtual environment and install dependencies
 
