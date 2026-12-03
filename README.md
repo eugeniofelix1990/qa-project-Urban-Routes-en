@@ -47,7 +47,7 @@ This project automates a 9-step user flow for booking a ride on **Urban Routes**
 
 ### 1. Clone the repository
 
-    git clone <repository-url>
+    git clone https://github.com/eugeniofelix1990/qa-project-Urban-Routes-es.git
     cd qa-project-Urban-Routes-es
 
 ### 2. Create a virtual environment and install dependencies
@@ -59,7 +59,7 @@ This project automates a 9-step user flow for booking a ride on **Urban Routes**
 
 ### 3. Configure the server URL
 
-Update `urban_routes_url` in `data.py` with an active container URL (including `?lng=es`) before running the tests.
+Update `urban_routes_url` in `data.py` with an active container URL before running the tests.
 
 ### 4. Run the tests
 

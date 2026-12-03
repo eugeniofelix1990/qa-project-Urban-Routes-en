@@ -25,17 +25,17 @@ class TestUrbanRoutes:
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.click_request_taxi()
         routes_page.select_comfort_rate()
-        assert "Comfort" in routes_page.get_active_tariff_text()
+        assert routes_page.get_active_tariff_text() == "Comfort"
 
     def test_set_phone_number(self):
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.set_phone_number(data.phone_number)
-        assert data.phone_number in routes_page.get_confirmed_phone_text()
+        assert routes_page.get_confirmed_phone_text() == data.phone_number
 
     def test_add_credit_card(self):
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.add_credit_card(data.card_number, data.card_code)
-        assert routes_page.get_payment_method_text() in ("Card", "Tarjeta")
+        assert routes_page.get_payment_method_text() == "Card"
 
     def test_write_driver_comment(self):
         routes_page = UrbanRoutesPage(self.driver)
@@ -45,7 +45,7 @@ class TestUrbanRoutes:
     def test_order_blanket_and_handkerchiefs(self):
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.select_blanket_and_handkerchiefs()
-        assert routes_page.is_blanket_and_handkerchiefs_selected()
+        assert routes_page.is_blanket_and_handkerchiefs_selected() is True
 
     def test_order_two_ice_creams(self):
         routes_page = UrbanRoutesPage(self.driver)
@@ -56,18 +56,19 @@ class TestUrbanRoutes:
         routes_page = UrbanRoutesPage(self.driver)
         routes_page.click_book_taxi()
         assert routes_page.is_order_modal_displayed()
-        assert routes_page.get_order_header_title() in (
-            "Car search",
-            "Buscar automóvil",
-            "Buscando automóvil",
-        )
+        assert routes_page.get_order_header_title() == "Car search"
 
     def test_driver_info_appears(self):
         routes_page = UrbanRoutesPage(self.driver)
         rating_text = routes_page.get_driver_rating()
         driver_name_text = routes_page.get_driver_name()
+        order_title = routes_page.get_order_header_title()
+        rating_value = float(rating_text.replace(",", "."))
+
+        assert order_title.startswith("The driver will arrive in")
         assert len(driver_name_text) > 0
-        float(rating_text.replace(",", "."))
+        assert any(char.isalpha() for char in driver_name_text)
+        assert 0.0 <= rating_value <= 5.0
 
     @classmethod
     def teardown_class(cls):

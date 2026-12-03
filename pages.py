@@ -17,7 +17,7 @@ class UrbanRoutesPage:
         By.XPATH,
         "//div[contains(@class, 'tcard')][.//div[contains(@class, 'tcard-title') and text()='Comfort']]"
     )
-    active_tariff_card = (By.CSS_SELECTOR, "div.tariff-cards div.tcard.active")
+    active_tariff_title = (By.CSS_SELECTOR, "div.tariff-cards div.tcard.active .tcard-title")
 
     # Step 3: Phone number and SMS code
     phone_number_button = (By.CLASS_NAME, 'np-button')
@@ -73,8 +73,10 @@ class UrbanRoutesPage:
     # Step 9: Driver information
     driver_rating = (By.CSS_SELECTOR, "div.order.shown div.order-btn-rating")
     driver_name = (
-        By.CSS_SELECTOR,
-        "div.order.shown div.order-subbody div.order-buttons div.order-btn-group > div:nth-of-type(2)"
+        By.XPATH,
+        "//div[contains(@class, 'order') and contains(@class, 'shown')]"
+        "//div[@class='order-btn-group'][.//div[@class='order-btn-rating']]"
+        "/div[not(contains(@class, 'order-button'))]"
     )
 
     def __init__(self, driver):
@@ -122,8 +124,8 @@ class UrbanRoutesPage:
         comfort_card.click()
 
     def get_active_tariff_text(self):
-        active_card = self.wait_for_element(self.active_tariff_card)
-        return active_card.text
+        active_title = self.wait_for_element(self.active_tariff_title)
+        return active_title.text.strip()
 
     # --- Step 3 ---
     def open_phone_modal(self):
@@ -157,7 +159,7 @@ class UrbanRoutesPage:
         self.confirm_sms_code()
 
     def get_confirmed_phone_text(self):
-        return self.wait_for_element(self.confirmed_phone_text).text
+        return self.wait_for_element(self.confirmed_phone_text).text.strip()
 
     # --- Step 4 ---
     def open_payment_method_modal(self):
@@ -196,7 +198,7 @@ class UrbanRoutesPage:
         self.close_payment_modal()
 
     def get_payment_method_text(self):
-        return self.wait_for_element(self.payment_method_value).text
+        return self.wait_for_element(self.payment_method_value).text.strip()
 
     # --- Step 5 ---
     def set_driver_comment(self, message):
